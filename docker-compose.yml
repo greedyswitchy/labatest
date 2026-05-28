@@ -1,0 +1,26 @@
+version: "3.8"
+services:
+  web_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: web_app_container
+    restart: always
+    ports:
+      - "8098:5000"
+
+  ready-nginx:
+    image: nginx:latest
+    container_name: nginx_container
+    restart: unless-stopped
+    ports:
+      - "80:80"
+
+  client-script:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: client_container
+    restart: always
+    depends_on:
+      - web_app
